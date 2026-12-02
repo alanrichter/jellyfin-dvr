@@ -1,7 +1,9 @@
 FROM jellyfin/jellyfin:latest
 
-# Install comskip and curl/ca-certificates to fetch comcut/comchap
-RUN apt-get update && \
+# Enable Debian's 'contrib' repo so comskip is available, then install comskip + comcut/comchap
+RUN sed -i 's/Components: main/Components: main contrib non-free/g' /etc/apt/sources.list.d/*.sources 2>/dev/null || true && \
+    sed -i 's/ main$/ main contrib non-free/g' /etc/apt/sources.list 2>/dev/null || true && \
+    apt-get update && \
     apt-get install -y --no-install-recommends comskip curl ca-certificates && \
     curl -fsSL https://githubusercontent.com -o /usr/local/bin/comcut && \
     curl -fsSL https://githubusercontent.com -o /usr/local/bin/comchap && \
