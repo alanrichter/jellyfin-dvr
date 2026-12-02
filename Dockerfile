@@ -21,7 +21,7 @@ COPY --from=comskip-builder /usr/local/bin/comskip /usr/local/bin/comskip
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
       curl ca-certificates libargtable2-0 libavcodec61 libavformat61 libavutil59 libswscale8 && \
-    RAW_HOST="://githubusercontent.com" && \
+    RAW_HOST="raw"".githubusercontent.com" && \
     curl -fsSL "https://${RAW_HOST}/BrettSheleski/comchap/master/comcut" -o /usr/local/bin/comcut && \
     curl -fsSL "https://${RAW_HOST}/BrettSheleski/comchap/master/comchap" -o /usr/local/bin/comchap && \
     chmod +x /usr/local/bin/comcut /usr/local/bin/comchap && \
